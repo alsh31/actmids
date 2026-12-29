@@ -91,6 +91,9 @@ h2{color:var(--u-primary);border-bottom:1px solid var(--u-border)}
 details{border-radius:14px;box-shadow:var(--u-shadow)}
 .q p::before{color:var(--u-primary)}
 .q button.ok{border-color:var(--u-success)}.q button.no{border-color:var(--u-danger)}
+#start label.fx{border-color:var(--u-primary);color:var(--u-primary);background:var(--u-soft)}
+#start label.fx:has(input:checked){background:var(--u-primary);border-color:var(--u-primary);color:var(--u-on-primary)}
+#start label.fx small{opacity:.75}
 </style><nav class="u-top" aria-label="التنقل"><div class="u-in"><a class="u-back" href="index.html"><span class="u-mark" aria-hidden="true">🎓</span><span>بوابة المذاكرة<small>رجوع للمواد</small></span></a><span class="u-tag">MAT1152</span></div></nav><main>
 <header class='hero'><span class='u-emoji' aria-hidden='true'>🧮</span><span class='code'>MAT1152</span><h1>اسس الرياضيات</h1></header>
 <section id="start"><p class='sub'>اختر ما تريد التدرب عليه ثم ابدأ. الشرح يظهر بعد كل إجابة.</p>
@@ -99,6 +102,8 @@ details{border-radius:14px;box-shadow:var(--u-shadow)}
 
 
 </fieldset>
+<fieldset><legend>نموذج خاص</legend>
+<label class="fx"><input type="checkbox" name="ch" value="100">Final Exam Model (د. أيمن غنيم)</label></fieldset>
 <fieldset><legend>نوع الأسئلة</legend>
 <label><input type="radio" name="ty" value="m" checked> اختيار من متعدد فقط</label>
 <label><input type="radio" name="ty" value="w"> مقالي فقط</label>
@@ -109,7 +114,7 @@ details{border-radius:14px;box-shadow:var(--u-shadow)}
 <button class="btn" id="go">ابدأ الاختبار</button>
 </section>
 <div class="bar"><b id="pg">0 / 0</b><div class="trk"><i id="tr"></i></div><b id="ok">✓ 0</b></div>
-<div id="nav"><a href="#s0">1 Basics</a><a href="#s1">1 Equivalences</a><a href="#s2">1 Quantifiers</a><a href="#s3">2 Proofs</a><a href="#s4">3 Sets</a><a href="#s5">4 Relations</a><a href="#s6">5 Functions</a><a href="#s7">6 Induction</a><a href="#s8">9 Binary Ops</a><a href="#sw">كتابي</a><button class="btn" id="hm">الرئيسية</button><button class="btn" id="sh">ترتيب الخيارات: ثابت</button></div>
+<div id="nav"><a href="#s0">1 Basics</a><a href="#s1">1 Equivalences</a><a href="#s2">1 Quantifiers</a><a href="#s3">2 Proofs</a><a href="#s4">3 Sets</a><a href="#s5">4 Relations</a><a href="#s6">5 Functions</a><a href="#s7">6 Induction</a><a href="#s8">9 Binary Ops</a><a href="#s9">Final MCQ</a><a href="#s10">Final T/F</a><a href="#sw">كتابي</a><button class="btn" id="hm">الرئيسية</button><button class="btn" id="sh">ترتيب الخيارات: ثابت</button></div>
 <div id="app"></div>
 <div id="res"><div id="sc"></div><p id="msg"></p><button class="btn" id="rw">أعد الأسئلة الخاطئة فقط</button><button class="btn" id="ra">ابدأ من جديد</button></div>
 </main>
@@ -249,7 +254,53 @@ const S=[["Chapter 1 – Logic: Basics",[
 ["The identity element for + on Z is:","0|1|−1",0,"a + 0 = a لكل عدد صحيح a."],
 ["Addition on N is:","a binary operation, commutative and associative|not closed|not associative",0,"مجموع عددين طبيعيين طبيعي، والإبدال والدمج متحققان."],
 ["Subtraction on Z is:","not commutative|commutative|associative",0,"3−5 ≠ 5−3."],
-["The identity element for multiplication on R is:","1|0|−1",0,"a·1 = a لكل a."]]]];
+["The identity element for multiplication on R is:","1|0|−1",0,"a·1 = a لكل a."]]],
+["Final Exam Model – Q1 Multiple Choice",[
+["Which sentence is a proposition (statement)?","Close the window.|Is 11 prime?|The integer 11 is a prime.|x + 2 = 7, with x unspecified.",2,"الجملة الخبرية لها قيمة صدق محددة. الأمر والسؤال والمعادلة المفتوحة (x غير محدد) ليست جملًا خبرية."],
+["What is the negation of “The library is open, and the printer is not working”?","The library is closed, or the printer is working.|The library is closed, and the printer is working.|The library is open, or the printer is not working.|The library is open, and the printer is working.",0,"دي مورغان: ¬(A∧B) = ¬A ∨ ¬B. ننفي كل طرف ونقلب and إلى or."],
+["If P is false and Q is true, what are the truth values of P ∨ Q and P ∧ Q, respectively?","False, true|True, true|False, false|True, false",3,"F ∨ T = T و F ∧ T = F."],
+["Which expression is a tautology?","P ∧ ¬P|P ∨ ¬P|P ∧ Q|¬P ∧ ¬Q",1,"P ∨ ¬P صحيحة دائمًا (T). أما P ∧ ¬P فتناقض (F) دائمًا."],
+["When is the conditional P ⇒ Q false?","P and Q are both true.|P is false and Q is true.|P is true and Q is false.|P and Q are both false.",2,"الشرطية خاطئة في حالة واحدة فقط: T ⇒ F."],
+["Which statement is the contrapositive of P ⇒ Q?","Q ⇒ P|¬P ⇒ ¬Q|P ⇒ ¬Q|¬Q ⇒ ¬P",3,"المعاكس الإيجابي: نبدّل الطرفين وننفي كلًّا منهما، فيصبح ¬Q ⇒ ¬P وهو مكافئ للأصل."],
+["When is the bi-conditional P ⇔ Q true?","P and Q have the same truth value.|Exactly one of P and Q is true.|P is true and Q is false.|At least one of P and Q is true.",0,"T⇔T صحيحة و F⇔F صحيحة، أي عندما يتفق P و Q في قيمة الصدق."],
+["What is the negation of “For every integer n, n² ≥ n”?","For every integer n, n² < n.|There exists an integer n such that n² < n.|There exists an integer n such that n² ≥ n.|For every integer n, n² > n.",1,"نفي ∀ هو ∃، ونفي ≥ هو <. فتصبح: يوجد عدد صحيح n بحيث n² < n."],
+["To prove directly that 3n + 1 is even whenever n is odd, which substitution should you start with?","n = 2k|3n + 1 = 2k|n = 4k + 1|n = 2k + 1",3,"البرهان المباشر يبدأ بالمقدمة: n فردي، أي n = 2k + 1."],
+["To prove “If n² is odd, then n is odd” by contraposition, which implication should you prove?","If n is odd, then n² is odd.|If n is even, then n² is even.|If n² is even, then n is even.|If n is even, then n² is odd.",1,"المعاكس الإيجابي ¬Q ⇒ ¬P: إذا كان n زوجيًا فإن n² زوجي."],
+["To prove P ⇒ Q by contradiction, which assumption should you start with?","P ∧ Q|¬P ∧ Q|P ∧ ¬Q|¬P ∧ ¬Q",2,"نفترض أن P صحيحة و Q خاطئة (نفي الشرطية)، ثم نصل إلى تناقض."],
+["Which pair of cases covers every integer?","Positive and negative|Prime and composite|Even and odd|Less than 0 and greater than 0",2,"كل عدد صحيح إما زوجي أو فردي. الخيارات الأخرى تترك الصفر أو العدد 1 أو الأعداد السالبة."],
+["Which integer is a counterexample to “Every odd integer is a prime”?","3|5|7|9",3,"المثال المضاد يجعل الجملة خاطئة: 9 فردي لكنه ليس أوليًا (3×3)."],
+["What must be established to prove P ⇔ Q by proving two implications?","P ⇒ Q and Q ⇒ P|P ⇒ Q and ¬Q ⇒ ¬P|Q ⇒ P and ¬P ⇒ ¬Q|P ⇒ Q and P ⇒ ¬Q",0,"التكافؤ شرطية في الاتجاهين: P ⇒ Q و Q ⇒ P."],
+["After proving P(1), what is the induction step for proving P(n) for every integer n ≥ 1?","Assume P(k+1) and prove P(k).|Assume P(k) for an arbitrary k ≥ 1 and prove P(k+1).|Prove P(2) only.|Assume P(n) for every n ≥ 1 and prove P(1).",1,"خطوة الاستقراء: نفترض P(k) لعدد k اعتباطي ونثبت P(k+1)."],
+["The basis step to prove 2ⁿ > n² by mathematical induction (for all larger n) is","n = 1|n = 3|n = 5|n = 7",2,"المتباينة تتحقق أولًا عند n = 5 (32 > 25). أما n = 4 فتعطي 16 = 16 وليست أكبر."],
+["Which roster represents {x ∈ Z | −2 < x ≤ 2}?","{−2, −1, 0, 1, 2}|{−1, 0, 1, 2}|{−1, 0, 1}|{0, 1, 2}",1,"−2 غير مشمول (أصغر تمامًا) و 2 مشمول."],
+["Let A = {1, {2}, 3}. Which statement is true?","2 ∈ A|{2} ⊆ A|{3} ∈ A|{2} ∈ A",3,"{2} نفسها عنصر في A. العنصر ∈ المجموعة، والمجموعة ⊆ المجموعة."],
+["How many elements are in the power set of {a, b, c}?","3|6|8|9",2,"|P(A)| = 2ⁿ = 2³ = 8."],
+["Let U = {1,2,3,4,5,6}, A = {1,2,3}, B = {3,4,5}. What is the complement of A ∪ B in U?","{6}|{3, 6}|{1, 2, 4, 5}|∅",0,"A ∪ B = {1,2,3,4,5} ومتممها في U هو {6}."],
+["If A = {1, 3, 5} and B = {3, 4, 5}, what is A \ B?","{3, 5}|{4}|{1}|{1, 4}",2,"A \ B هي عناصر A التي ليست في B: {1}."],
+["Which ordered pair belongs to {1, 2} × {a, b}?","(a, 1)|(2, b)|(1, 2)|(a, b)",1,"المركّب الأول من المجموعة الأولى والثاني من الثانية: (2, b)."],
+["Which expression equals (A ∩ B)ᶜ (same universal set)?","Aᶜ ∩ Bᶜ|A ∪ B|Aᶜ ∩ B|Aᶜ ∪ Bᶜ",3,"دي مورغان: (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ، و (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ."],
+["What is [−2, 3) ∩ (1, 5]?","(1, 3)|[1, 3)|(1, 3]|[−2, 5]",0,"التقاطع من 1 (غير مشمول) إلى 3 (غير مشمول)."],
+["What is the domain of R = {(1,a), (2,a), (2,b)}?","{a, b}|{1, 2, a, b}|{1, 2}|{2}",2,"المجال هو المركّبات الأولى فقط: {1, 2}."],
+["If R = {(1,a), (2,b)}, which set is R⁻¹?","{(2,a), (1,b)}|{(a,1), (b,2)}|{(a,2), (b,1)}|{(1,a), (2,b)}",1,"المعكوس نبدّل فيه ترتيب كل زوج: (a,1) و (b,2)."],
+["Let R = {(1,a), (2,b)} and S = {(a,u), (b,v)}. What is S ∘ R?","{(u,1), (v,2)}|{(1,v), (2,u)}|∅|{(1,u), (2,v)}",3,"نطبّق R أولًا ثم S: 1→a→u و 2→b→v، فتصبح {(1,u), (2,v)}."],
+["Which relation on A = {1, 2} is reflexive?","{(1,1), (2,2)}|{(1,2), (2,1)}|{(1,1), (1,2)}|{(2,2), (2,1)}",0,"الانعكاسية تتطلب (1,1) و (2,2) معًا."],
+["Which ordered pair must be added to R = {(1,2), (2,3)} on {1,2,3} to make R transitive?","(2, 1)|(1, 3)|(3, 2)|(1, 1)",1,"(1,2) و (2,3) ∈ R تستلزم (1,3) ∈ R."],
+["Which relation on Z is symmetric?","x < y|x = y + 1|x ≤ y|x − y is even",3,"إذا كان x − y زوجيًا فإن y − x زوجي أيضًا. الباقي ليس متماثلًا."],
+["Define x ~ y on Z when x − y is divisible by 3. Which integer lies in the class of 1?","4|2|3|6",0,"4 − 1 = 3 تقبل القسمة على 3، فـ 4 ∈ [1]."],
+["Which collection is a partition of {1, 2, 3, 4}?","{{1,2}, {2,3,4}}|{{1}, {2,3}}|{{1,4}, {2,3}}|{{1,2,3,4}, ∅}",2,"التقسيم: أجزاء غير خالية ومنفصلة واتحادها المجموعة كلها: {1,4} و {2,3}."],
+["Which relation is a function from {1, 2} to {a, b}?","{(1,a), (2,a)}|{(1,a), (1,b)}|{(1,a)}|{(1,a), (2,a), (2,b)}",0,"كل عنصر من المجال له صورة واحدة فقط."],
+["If f: {−2, 0, 2} → R is defined by f(x) = x², what is its range?","R|{−2, 0, 2}|{0, 2, 4}|{0, 4}",3,"f(−2) = 4 و f(0) = 0 و f(2) = 4، فالمدى {0, 4}."],
+["What is the domain of the real-valued function f(x) = 1/(x − 3)?","R|R \ {3}|(3, ∞)|R \ {0}",1,"المقام لا يساوي صفرًا: x − 3 ≠ 0، أي x ≠ 3."],
+["Let f(x) = x + 1 and g(x) = 2x. What is (g ∘ f)(3)?","6|7|8|9",2,"(g ∘ f)(3) = g(f(3)) = g(4) = 8."],
+["Which function from Z to Z is one-to-one but not onto?","f(n) = n + 1|f(n) = 2n|f(n) = n²|f(n) = 0",1,"2n أحادية لكنها لا تعطي الأعداد الفردية فليست شاملة. أما n+1 فأحادية وشاملة."],
+["Which function f: R → R is onto?","f(x) = x²|f(x) = abs(x)|f(x) = 5|f(x) = x − 4",3,"x − 4 تعطي كل عدد حقيقي. أما x² و abs(x) فمداهما غير سالب، و 5 ثابتة."],
+["If f: R → R is given by f(x) = 3x − 6, what is f⁻¹(x)?","(x + 6)/3|(x − 6)/3|3x + 6|1/(3x − 6)",0,"y = 3x − 6 فـ x = (y + 6)/3، أي f⁻¹(x) = (x + 6)/3."],
+["Which condition guarantees that f: A → B has an inverse function defined on all of B?","f is onto.|f is one-to-one.|f is both one-to-one and onto.|A and B have the same finite number of elements.",2,"الدالة العكسية تتطلب أن تكون الدالة أحادية وشاملة معًا."]]],
+["Final Exam Model – Q2 True / False",[
+["If P and Q are statements, then P ⇒ ¬Q is a tautology.","True|False",1,"عند P = T و Q = T تكون P ⇒ ¬Q خاطئة (T ⇒ F)، فليست tautology."],
+["A ⊆ B ⇔ A ∪ B = A.","True|False",1,"الصحيح: A ⊆ B ⇔ A ∪ B = B. مثال: A = {1} و B = {1,2} فـ A ∪ B = B وليس A."],
+["If A ⊆ B, then P(A) ⊆ P(B).","True|False",0,"كل مجموعة جزئية من A هي أيضًا جزئية من B."],
+["W = {(1,1), (2,2)} is reflexive on B = {1,2,3,4}.","True|False",1,"الانعكاسية تتطلب (3,3) و (4,4) أيضًا، وهما غير موجودين."]]]];
 const W=[
 ["Truth table: show ¬(P⇔Q) ≡ (P∧¬Q)∨(¬P∧Q)","P Q | P⇔Q | ¬(P⇔Q) | P∧¬Q | ¬P∧Q | OR\nT T |  T   |   F    |  F   |  F   | F\nT F |  F   |   T    |  T   |  F   | T\nF T |  F   |   T    |  F   |  T   | T\nF F |  T   |   F    |  F   |  F   | F\nعمودا ¬(P⇔Q) وآخر عمود متطابقان، إذن التكافؤ صحيح."],
 ["Without a truth table: ¬(¬P ∧ Q) ∧ (P ∨ Q) ≡ P","¬(¬P∧Q) ≡ P ∨ ¬Q (De Morgan)\n(P∨¬Q) ∧ (P∨Q) ≡ P ∨ (¬Q∧Q) (distributive)\n≡ P ∨ F ≡ P  ∎\nانتبه: بعد التوزيع الرمز ∨ وليس ∧."],
@@ -275,8 +326,25 @@ const W=[
 ["Find the inverse of f(x) = 2x + 5 on R.","Let y = 2x + 5. Then x = (y − 5)/2.\nSo f⁻¹(y) = (y − 5)/2."],
 ["Prove: A ⊆ A ∪ B.","Let x ∈ A. Then x ∈ A or x ∈ B is true.\nSo x ∈ A ∪ B. Hence A ⊆ A ∪ B.  ∎"],
 ["Show that f(x) = x² from R to R is not one-to-one.","f(2) = 4 = f(−2) but 2 ≠ −2.\nSo f is not one-to-one.  ∎"],
-["Prove by induction: 1 + 3 + … + (2n − 1) = n².","Basis: n = 1 gives 1 = 1².\nStep: assume true for k. Then\n1 + … + (2k − 1) + (2k + 1) = k² + 2k + 1 = (k + 1)².  ∎"]];
-const app=document.getElementById("app");let tot=0,done=0,good=0,qs=[],SH=false,CFG,SELM=new Set(),SELW=[];const CH=[1,1,1,2,2,2,1,1,2,1,1,1,2,2,2,2,3,3,4,5,6,5,3,5,6],CHS={1:[0,1,2],2:[3],3:[4],4:[5],5:[6],6:[7],9:[8]};
+["Prove by induction: 1 + 3 + … + (2n − 1) = n².","Basis: n = 1 gives 1 = 1².\nStep: assume true for k. Then\n1 + … + (2k − 1) + (2k + 1) = k² + 2k + 1 = (k + 1)².  ∎"],
+["[Final Q3.1] Using truth tables, show that ¬(P ∧ Q) ≡ (¬P) ∨ (¬Q).","P Q | P∧Q | ¬(P∧Q) | ¬P | ¬Q | ¬P∨¬Q\nT T |  T  |   F    |  F |  F |  F\nT F |  F  |   T    |  F |  T |  T\nF T |  F  |   T    |  T |  F |  T\nF F |  F  |   T    |  T |  T |  T\nعمودا ¬(P∧Q) و ¬P∨¬Q متطابقان، إذن التكافؤ صحيح."],
+["[Final Q3.2] Prove without truth tables: (P ⇒ Q) ∧ (P ⇒ ¬Q) ≡ ¬P.","(P⇒Q) ∧ (P⇒¬Q) ≡ (¬P ∨ Q) ∧ (¬P ∨ ¬Q)   (P⇒Q ≡ ¬P∨Q)\n≡ ¬P ∨ (Q ∧ ¬Q)   (distributive)\n≡ ¬P ∨ F   (Q∧¬Q ≡ F)\n≡ ¬P  ∎"],
+["[Final Q3.3] Prove by contradiction: if mn is an odd integer, then both m and n are odd.","Assume mn is odd but NOT both m and n are odd. Then m is even or n is even.\nSay m = 2k (the case n even is the same). Then mn = 2(kn), which is even.\nThis contradicts mn odd.  ∎\nحل الدكتور في الورقة يفترض m و n زوجيين معًا. الأفضل تغطية حالة واحد زوجي على الأقل لأنها الأعم."],
+["[Final Q3.4] Let P, Q be statements. (i) Use a truth table to show (Q ∨ P) ≡ ((P ⇒ Q) ⇒ Q). (ii) Prove the equivalence without a truth table.","P Q | Q∨P | P⇒Q | (P⇒Q)⇒Q\nT T |  T  |  T  |  T\nT F |  T  |  F  |  T\nF T |  T  |  T  |  T\nF F |  F  |  T  |  F\nالعمودان الأول والأخير متطابقان.\n(ii) (P⇒Q)⇒Q ≡ (¬P∨Q) ⇒ Q\n≡ ¬(¬P∨Q) ∨ Q ≡ (P∧¬Q) ∨ Q\n≡ (P∨Q) ∧ (¬Q∨Q) ≡ (P∨Q) ∧ T ≡ P∨Q  ∎"],
+["[Final Q3.5] Prove by contraposition: for an integer n, if n² is even, then n is even.","Contrapositive: if n is odd, then n² is odd.\nLet n = 2k+1. Then n² = 4k²+4k+1 = 2(2k²+2k)+1 = 2m+1, which is odd.  ∎"],
+["[Final Q3.6] Prove that 512 cannot be written as the sum of one odd integer and two even integers.","Assume 512 = x + y + z with x = 2k+1 odd, y = 2m, z = 2l even.\nThen 512 = 2(k+m+l) + 1, which is odd.\nBut 512 = 2(256) is even. Contradiction.  ∎"],
+["[Final Q3.7] Use mathematical induction: 2⁰ + 2¹ + 2² + … + 2ⁿ⁻¹ = 2ⁿ − 1.","Basis n = 1: LHS = 2⁰ = 1, RHS = 2¹ − 1 = 1. True.\nAssume P(k): 2⁰ + … + 2ᵏ⁻¹ = 2ᵏ − 1.\nP(k+1): 2⁰ + … + 2ᵏ⁻¹ + 2ᵏ = (2ᵏ − 1) + 2ᵏ = 2·2ᵏ − 1 = 2ᵏ⁺¹ − 1.  ∎"],
+["[Final Q3.8] Use mathematical induction: 1² + 2² + … + n² = n(n+1)(2n+1)/6.","Basis n = 1: LHS = 1, RHS = 1·2·3/6 = 1.\nAssume P(k): 1² + … + k² = k(k+1)(2k+1)/6.\nThen 1² + … + k² + (k+1)² = k(k+1)(2k+1)/6 + (k+1)²\n= (k+1)[k(2k+1) + 6(k+1)]/6 = (k+1)(2k²+7k+6)/6\n= (k+1)(k+2)(2k+3)/6.  ∎"],
+["[Final Q3.9] Prove that A ⊆ B if and only if A ∪ B = B.","(⇒) Assume A ⊆ B. Let x ∈ A ∪ B. If x ∈ A then x ∈ B, and if x ∈ B it is clear. So A ∪ B ⊆ B. Also B ⊆ A ∪ B always. Hence A ∪ B = B.\n(⇐) Assume A ∪ B = B. Let x ∈ A. Then x ∈ A ∪ B = B. So A ⊆ B.  ∎"],
+["[Final Q3.10] Let A and B be subsets of U. Prove that A − B = A − (A ∩ B).","A − (A∩B) = A ∩ (A∩B)ᶜ = A ∩ (Aᶜ ∪ Bᶜ)   (De Morgan)\n= (A∩Aᶜ) ∪ (A∩Bᶜ)   (distributive)\n= ∅ ∪ (A∩Bᶜ) = A ∩ Bᶜ = A − B.  ∎"],
+["[Final Q3.11(a)] A = {2,3,4}, B = {2,6,12,17}, R = {(x,y) ∈ A×B : x divides y}, T = {(x,y) ∈ B×B : x ≤ y}. (1) Write R and T by roster. (2) Find T∘R and R⁻¹∘T⁻¹. (3) Find Dom(T∘R) and Range(T∘R). (4) Are R and T equivalence relations?","(1) R = {(2,2),(2,6),(2,12),(3,6),(3,12),(4,12)}\nT = {(2,2),(6,6),(12,12),(17,17),(2,6),(2,12),(2,17),(6,12),(6,17),(12,17)}\n(2) T∘R (apply R first, then T) = {(2,2),(2,6),(2,12),(2,17),(3,6),(3,12),(3,17),(4,12),(4,17)}\nR⁻¹∘T⁻¹ = (T∘R)⁻¹ = {(2,2),(6,2),(12,2),(17,2),(6,3),(12,3),(17,3),(12,4),(17,4)}\n(3) Dom(T∘R) = {2,3,4}, Range(T∘R) = {2,6,12,17}\n(4) R is not reflexive: (3,3) ∉ R, so R is not an equivalence relation.\nT is not symmetric: (2,6) ∈ T but (6,2) ∉ T, so T is not an equivalence relation.\nملاحظة: في حل الدكتور المكتوب يظهر زوج (3,2) داخل T∘R، وأظنه سهوًا لأن T لا تُخرج 6 أو 12 إلى 2."],
+["[Final Q3.11(b)] List the distinct equivalence classes of S = {(a,a),(a,c),(c,a),(c,c),(b,b),(b,e),(e,b),(e,e),(d,d),(f,f)} on {a,b,c,d,e,f}.","[a] = [c] = {a, c}\n[b] = [e] = {b, e}\n[d] = {d}\n[f] = {f}"],
+["[Final Q3.12] R is defined on Z by (a,b) ∈ R ⇔ |a| = |b|. Prove that R is an equivalence relation.","Reflexive: |a| = |a|, so (a,a) ∈ R.\nSymmetric: |a| = |b| ⇒ |b| = |a|, so (a,b) ∈ R ⇒ (b,a) ∈ R.\nTransitive: |a| = |b| and |b| = |c| ⇒ |a| = |c|, so (a,c) ∈ R.\nHence R is an equivalence relation.  ∎"],
+["[Final Q3.13] Determine the domain and range of f(x) = (x+4)/(2x−6).","Domain: 2x − 6 ≠ 0 ⇒ x ≠ 3, so D = R − {3}.\nRange: let y = (x+4)/(2x−6), solve for x:\n2xy − 6y = x + 4 ⇒ x(2y − 1) = 6y + 4 ⇒ x = (6y+4)/(2y−1).\nDefined when 2y − 1 ≠ 0, i.e. y ≠ 1/2. Range = R − {1/2}."],
+["[Final Q3.14] Find the domain of f(x) = √(x−1) / (x² − 3x + 2).","Numerator: x − 1 ≥ 0 ⇒ x ≥ 1.\nDenominator: x² − 3x + 2 = (x−1)(x−2) ≠ 0 ⇒ x ≠ 1 and x ≠ 2.\nDomain = (1, 2) ∪ (2, ∞).\nانتبه: x = 1 مستبعد من المقام (دائرة مفتوحة) رغم أنه يحقق x ≥ 1."],
+["[Final Q3.15] Let f: R → R, f(x) = x² + 4x. Calculate f(−3) and f(0).","f(−3) = (−3)² + 4(−3) = 9 − 12 = −3\nf(0) = 0 + 0 = 0"],
+["[Final Q3.16] Show that f: R → R, f(x) = 3x − 2 is one-to-one and onto, and find f⁻¹.","One-to-one: f(x₁) = f(x₂) ⇒ 3x₁ − 2 = 3x₂ − 2 ⇒ x₁ = x₂.\nOnto: y = 3x − 2 ⇒ x = (y + 2)/3 ∈ R for every y ∈ R.\nInverse: f⁻¹(x) = (x + 2)/3."]];
+const app=document.getElementById("app");let tot=0,done=0,good=0,qs=[],SH=false,CFG,SELM=new Set(),SELW=[];const CH=[1,1,1,2,2,2,1,1,2,1,1,1,2,2,2,2,3,3,4,5,6,5,3,5,6,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100],CHS={1:[0,1,2],2:[3],3:[4],4:[5],5:[6],6:[7],9:[8],100:[9,10]};
 function build(only){app.innerHTML="";qs=[];done=good=0;
 S.forEach(([t,L],si)=>{const items=L.filter(q=>only?only.includes(q):SELM.has(q));if(!items.length)return;
 app.insertAdjacentHTML("beforeend","<h2 id=s"+si+">"+t+"</h2>");
@@ -312,6 +380,9 @@ if(!ch.length){er.textContent="اختر فصلًا واحدًا على الأق�
 CFG={ch,t:f.querySelector("[name=ty]:checked").value,n:+f.querySelector("[name=n]:checked").value};
 S.forEach(s=>s[1].forEach(q=>delete q.r));pick();document.body.classList.add("go");build();scrollTo(0,0)};
 document.querySelectorAll("[name=ch]").forEach(i=>{const k=+i.value,n=S.reduce((a,s,si)=>a+(CHS[k].includes(si)?s[1].length:0),0)+CH.filter(x=>x==k).length;i.parentNode.insertAdjacentHTML("beforeend","<small>"+n+"</small>")});
-document.getElementById("al").onclick=()=>{const c=[...document.querySelectorAll("[name=ch]")],on=c.some(x=>!x.checked);c.forEach(x=>x.checked=on)};
+document.getElementById("al").onclick=()=>{const c=[...document.querySelectorAll("[name=ch]")].filter(x=>x.value!=100),on=c.some(x=>!x.checked);c.forEach(x=>x.checked=on);if(on)document.querySelector("[name=ch][value='100']").checked=false};
+document.querySelectorAll("[name=ch]").forEach(i=>i.onchange=()=>{const all=[...document.querySelectorAll("[name=ch]")];
+if(i.checked){all.forEach(o=>{if((o.value==100)!=(i.value==100))o.checked=false});if(i.value==100){document.querySelector("[name=ty][value=b]").checked=true;document.querySelector("[name=n][value='0']").checked=true}}
+else if(i.value==100){all.forEach(o=>{if(o.value!=100)o.checked=true});document.querySelector("[name=ty][value=m]").checked=true;document.querySelector("[name=n][value='20']").checked=true}});
 document.getElementById("hm").onclick=()=>{document.body.classList.remove("go");scrollTo(0,0)};
 </script></body></html>
